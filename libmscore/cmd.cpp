@@ -2242,7 +2242,7 @@ bool Score::processMidiInput()
                         ev.chord = true;
 
                   // holding shift while inputting midi will add the new pitch to the prior existing chord
-                  if (qApp->keyboardModifiers() & Qt::ShiftModifier) {
+                  if (QGuiApplication::queryKeyboardModifiers() & Qt::ShiftModifier) {
                         Element* cr = _is.lastSegment()->element(_is.track());
                         if (cr && cr->isChord())
                               ev.chord = true;
