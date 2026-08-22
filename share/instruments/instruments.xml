@@ -8431,7 +8431,7 @@
             <Instrument id="piano">
                   <family>keyboards</family>
                   <longName>Piano</longName>
-                  <shortName>Pno.</shortName>
+                  <shortName>Pf.</shortName>
                   <description>Piano</description>
                   <musicXMLid>keyboard.piano</musicXMLid>
                   <staves>2</staves>
@@ -8460,7 +8460,7 @@
             <Instrument id="grand-piano">
                   <family>keyboards</family>
                   <longName>Grand Piano</longName>
-                  <shortName>Pno.</shortName>
+                  <shortName>Pf.</shortName>
                   <description>Grand Piano</description>
                   <musicXMLid>keyboard.piano.grand</musicXMLid>
                   <staves>2</staves>
@@ -8485,7 +8485,7 @@
             <Instrument id="upright-piano">
                   <family>keyboards</family>
                   <longName>Upright Piano</longName>
-                  <shortName>Pno.</shortName>
+                  <shortName>Pf.</shortName>
                   <description>Piano</description>
                   <musicXMLid>keyboard.piano.upright</musicXMLid>
                   <staves>2</staves>

@@ -5120,21 +5120,21 @@
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1102"/>
-        <source>Pno.</source>
+        <source>Pf.</source>
         <comment>Piano</comment>
-        <translation>Pno.</translation>
+        <translation>Pf.</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1104"/>
-        <source>Pno.</source>
+        <source>Pf.</source>
         <comment>Grand Piano</comment>
-        <translation>Pno.</translation>
+        <translation>Pf.</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1106"/>
-        <source>Pno.</source>
+        <source>Pf.</source>
         <comment>Upright Piano</comment>
-        <translation>Pno.</translation>
+        <translation>Pf.</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1108"/>
