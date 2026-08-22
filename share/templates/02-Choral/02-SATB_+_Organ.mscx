@@ -56,15 +56,15 @@
         <bracket type="0" span="4" col="0"/>
         </Staff>
       <trackName>Soprano</trackName>
-      <Instrument id="soprano">
+      <Instrument id="oboe">
         <longName>Soprano</longName>
         <shortName>S.</shortName>
         <trackName>Soprano</trackName>
-        <minPitchP>60</minPitchP>
-        <maxPitchP>84</maxPitchP>
-        <minPitchA>60</minPitchA>
-        <maxPitchA>79</maxPitchA>
-        <instrumentId>voice.soprano</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <Articulation>
           <velocity>100</velocity>
           <gateTime>100</gateTime>
@@ -108,7 +108,8 @@
         <Channel>
           <controller ctrl="0" value="0"/>
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>
@@ -119,15 +120,15 @@
           </StaffType>
         </Staff>
       <trackName>Alto</trackName>
-      <Instrument id="alto">
+      <Instrument id="oboe">
         <longName>Alto</longName>
         <shortName>A.</shortName>
         <trackName>Alto</trackName>
-        <minPitchP>52</minPitchP>
-        <maxPitchP>77</maxPitchP>
-        <minPitchA>55</minPitchA>
-        <maxPitchA>74</maxPitchA>
-        <instrumentId>voice.alto</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <Articulation>
           <velocity>100</velocity>
           <gateTime>100</gateTime>
@@ -159,7 +160,8 @@
         <Channel>
           <controller ctrl="0" value="0"/>
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>
@@ -171,15 +173,15 @@
         <defaultClef>G8vb</defaultClef>
         </Staff>
       <trackName>Tenor</trackName>
-      <Instrument id="tenor">
+      <Instrument id="oboe">
         <longName>Tenor</longName>
         <shortName>T.</shortName>
         <trackName>Tenor</trackName>
-        <minPitchP>48</minPitchP>
-        <maxPitchP>72</maxPitchP>
-        <minPitchA>48</minPitchA>
-        <maxPitchA>69</maxPitchA>
-        <instrumentId>voice.tenor</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <clef>G8vb</clef>
         <Articulation>
           <velocity>100</velocity>
@@ -212,7 +214,8 @@
         <Channel>
           <controller ctrl="0" value="0"/>
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>
@@ -224,15 +227,15 @@
         <defaultClef>F</defaultClef>
         </Staff>
       <trackName>Bass</trackName>
-      <Instrument id="bass">
+      <Instrument id="oboe">
         <longName>Bass</longName>
         <shortName>B.</shortName>
         <trackName>Bass</trackName>
-        <minPitchP>38</minPitchP>
-        <maxPitchP>62</maxPitchP>
-        <minPitchA>41</minPitchA>
-        <maxPitchA>60</maxPitchA>
-        <instrumentId>voice.bass</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <clef>F</clef>
         <Articulation>
           <velocity>100</velocity>
@@ -265,7 +268,8 @@
         <Channel>
           <controller ctrl="0" value="0"/>
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>

@@ -52,14 +52,14 @@
         <bracket type="2" span="2" col="1"/>
         </Staff>
       <trackName>Women</trackName>
-      <Instrument id="women">
+      <Instrument id="oboe">
         <longName>S A</longName>
         <trackName>Women</trackName>
-        <minPitchP>55</minPitchP>
-        <maxPitchP>84</maxPitchP>
-        <minPitchA>55</minPitchA>
-        <maxPitchA>81</maxPitchA>
-        <instrumentId>voice.female</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <Articulation>
           <velocity>100</velocity>
           <gateTime>100</gateTime>
@@ -102,11 +102,13 @@
           </Articulation>
         <Channel name="Soprano">
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         <Channel name="Alto">
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>
@@ -120,14 +122,14 @@
         <mergeMatchingRests>1</mergeMatchingRests>
         </Staff>
       <trackName>Men</trackName>
-      <Instrument id="men">
+      <Instrument id="oboe">
         <longName>T B</longName>
         <trackName>Men</trackName>
-        <minPitchP>38</minPitchP>
-        <maxPitchP>69</maxPitchP>
-        <minPitchA>41</minPitchA>
-        <maxPitchA>67</maxPitchA>
-        <instrumentId>voice.male</instrumentId>
+        <minPitchP>0</minPitchP>
+        <maxPitchP>127</maxPitchP>
+        <minPitchA>0</minPitchA>
+        <maxPitchA>127</maxPitchA>
+        <instrumentId>wind.reed.oboe</instrumentId>
         <clef>F</clef>
         <Articulation>
           <velocity>100</velocity>
@@ -171,11 +173,13 @@
           </Articulation>
         <Channel name="Tenor">
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         <Channel name="Bass">
           <controller ctrl="32" value="17"/>
-          <program value="52"/>
+          <program value="68"/>
+          <synti>Fluid</synti>
           </Channel>
         </Instrument>
       </Part>
