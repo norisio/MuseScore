@@ -17,10 +17,9 @@
 #  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 #=============================================================================
 
-project(mscore)
+cmake_minimum_required(VERSION 3.5.0)
 
-# Minimum tested, report if it works with older
-CMAKE_MINIMUM_REQUIRED(VERSION 3.3.0)
+project(mscore)
 
 include(build/functions.cmake) # library of CMake functions ("fn__" namespace)
 
@@ -517,8 +516,13 @@ IF(BUILD_JACK)
                  MESSAGE(SEND_ERROR "Error: Impossible program/environment bitness combination deduced: 64-bit program running in 32-bit environment. This is a programming error. PROCESSOR_ARCHITEW6432=$ENV{PROCESSOR_ARCHITEW6432}. PROCESSOR_ARCHITECTURE=$ENV{PROCESSOR_ARCHITECTURE}")
               ENDIF("$ENV{PROCESSOR_ARCHITECTURE}" STREQUAL "x86")
            ENDIF("$ENV{PROCESSOR_ARCHITEW6432}" STREQUAL "")
-           set (JACK_INCDIR "$ENV{${progenv}}/Jack/includes")
-           set (JACK_LIB "$ENV{${progenv}}/Jack/lib/libjack.a")
+           if (EXISTS "${PROJECT_SOURCE_DIR}/dependencies/Jack/includes")
+              set (JACK_INCDIR "${PROJECT_SOURCE_DIR}/dependencies/Jack/includes")
+              set (JACK_LIB "${PROJECT_SOURCE_DIR}/dependencies/Jack/lib/libjack.a")
+           else ()
+              set (JACK_INCDIR "$ENV{${progenv}}/Jack/includes")
+              set (JACK_LIB "$ENV{${progenv}}/Jack/lib/libjack.a")
+           endif ()
            MESSAGE("JACK support enabled.")
      ELSE(MINGW OR MSVC)
            PKGCONFIG1 (jack ${JACK_MIN_VERSION} JACK_INCDIR JACK_LIBDIR JACK_LIB JACK_CPP)
