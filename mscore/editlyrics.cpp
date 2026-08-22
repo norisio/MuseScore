@@ -31,17 +31,19 @@ bool ScoreView::editKeyLyrics()
       Q_ASSERT(editData.element->isLyrics());
 
       const bool textEditing = true;
+      if (editData.key == Qt::Key_Space || editData.s == " " || editData.s == QChar(0x3000)) {
+            if (!editData.control(textEditing)) {
+                  if (editData.s == "_")
+                        lyricsUnderscore();
+                  else // TODO: shift+tab events are filtered by qt
+                        lyricsTab(editData.modifiers & Qt::ShiftModifier, true, false);
+                  return true;
+                  }
+            else
+                  return false;
+            }
+
       switch (editData.key) {
-            case Qt::Key_Space:
-                  if (!editData.control(textEditing)) {
-                        if (editData.s == "_")
-                              lyricsUnderscore();
-                        else // TODO: shift+tab events are filtered by qt
-                              lyricsTab(editData.modifiers & Qt::ShiftModifier, true, false);
-                        }
-                  else
-                        return false;
-                  break;
 
             case Qt::Key_Left:
             case Qt::Key_Right:

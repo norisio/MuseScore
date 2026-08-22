@@ -1224,8 +1224,34 @@ void ScoreView::changeState(ViewState s)
 
 void ScoreView::inputMethodEvent(QInputMethodEvent* event)
       {
-      if (textEditMode())
+      if (textEditMode()) {
+            if (editData.element && editData.element->isLyrics() && !event->commitString().isEmpty()) {
+                  QString commit = event->commitString();
+                  int spaceCount = 0;
+                  while (commit.endsWith(' ') || commit.endsWith(QChar(0x3000))) {
+                        commit.chop(1);
+                        spaceCount++;
+                        }
+                  if (spaceCount > 0) {
+                        if (!commit.isEmpty() || !event->preeditString().isEmpty()) {
+                              QInputMethodEvent newEvent(event->preeditString(), event->attributes());
+                              newEvent.setCommitString(commit, event->replacementStart(), event->replacementLength());
+                              toTextBase(editData.element)->inputTransition(editData, &newEvent);
+                              }
+                        else {
+                              QInputMethodEvent clearEvent("", event->attributes());
+                              toTextBase(editData.element)->inputTransition(editData, &clearEvent);
+                              }
+                        for (int i = 0; i < spaceCount; ++i) {
+                              if (state == ViewState::EDIT && editData.element && editData.element->isLyrics())
+                                    lyricsTab(false, true, false);
+                              }
+                        event->accept();
+                        return;
+                        }
+                  }
             toTextBase(editData.element)->inputTransition(editData, event);
+            }
       }
 
 }    // namespace Ms
