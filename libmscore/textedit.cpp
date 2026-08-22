@@ -733,6 +733,7 @@ void TextBase::inputTransition(EditData& ed, QInputMethodEvent* ie)
       if (!ie->commitString().isEmpty()) {
             _cursor->format()->setPreedit(false);
             score()->startCmd();
+            deleteSelectedText(ed);
             insertText(ed, ie->commitString());
             score()->endCmd();
             preEdit.clear();
@@ -740,23 +741,11 @@ void TextBase::inputTransition(EditData& ed, QInputMethodEvent* ie)
       else  {
             preEdit = ie->preeditString();
             if (!preEdit.isEmpty()) {
-#if 0
-                  for (auto a : ie->attributes()) {
-                        switch(a.type) {
-                              case QInputMethodEvent::TextFormat:
-                                    {
-                                    qDebug("   attribute TextFormat: %d-%d", a.start, a.length);
-                                    QTextFormat tf = a.value.value<QTextFormat>();
-                                    }
-                                    break;
-                              case QInputMethodEvent::Cursor:
-                                    qDebug("   attribute Cursor at %d", a.start);
-                                    break;
-                              default:
-                                    qDebug("   attribute %d", a.type);
-                              }
+                  if (_cursor->hasSelection()) {
+                        score()->startCmd();
+                        deleteSelectedText(ed);
+                        score()->endCmd();
                         }
-#endif
                   _cursor->format()->setPreedit(true);
                   _cursor->updateCursorFormat();
                   editInsertText(_cursor, preEdit);
