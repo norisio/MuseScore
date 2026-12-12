@@ -49,6 +49,8 @@
 #include "textframe.h"
 #include "accidental.h"
 #include "ottava.h"
+#include "pedal.h"
+#include "spacer.h"
 #include "instrchange.h"
 #include "bracket.h"
 #include "excerpt.h"
@@ -1461,6 +1463,206 @@ void Score::cmdAddOttava(OttavaType type)
             undoAddElement(ottava);
             if (!noteEntryMode())
                   select(ottava, SelectType::SINGLE, 0);
+            }
+      }
+
+//---------------------------------------------------------
+//   createPedal
+//---------------------------------------------------------
+
+static Pedal* createPedal(Score* score, PedalType type)
+      {
+      Pedal* pedal = new Pedal(score);
+      switch (type) {
+            case PedalType::PEDAL_LINE:
+                  pedal->setBeginText("<sym>keyboardPedalPed</sym>");
+                  pedal->setContinueText("(<sym>keyboardPedalPed</sym>)");
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            case PedalType::PEDAL_ASTERISK:
+                  pedal->setBeginText("<sym>keyboardPedalPed</sym>");
+                  pedal->setContinueText("(<sym>keyboardPedalPed</sym>)");
+                  pedal->setEndText("<sym>keyboardPedalUp</sym>");
+                  pedal->setLineVisible(false);
+                  break;
+            case PedalType::PEDAL_STRAIGHT:
+                  pedal->setBeginHookType(HookType::HOOK_90);
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            case PedalType::PEDAL_ANGLED_END:
+                  pedal->setBeginHookType(HookType::HOOK_90);
+                  pedal->setEndHookType(HookType::HOOK_45);
+                  break;
+            case PedalType::PEDAL_ANGLED_BOTH:
+                  pedal->setBeginHookType(HookType::HOOK_45);
+                  pedal->setEndHookType(HookType::HOOK_45);
+                  break;
+            case PedalType::PEDAL_ANGLED_START:
+                  pedal->setBeginHookType(HookType::HOOK_45);
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            }
+      pedal->styleChanged();
+      return pedal;
+      }
+
+//---------------------------------------------------------
+//   cmdAddPedal
+//---------------------------------------------------------
+
+void Score::cmdAddPedal(PedalType type)
+      {
+      const Selection sel = selection(); // copy selection state before the operation.
+      if (sel.isRange()) {
+            Segment* startSegment = sel.startSegment();
+            Segment* endSegment = sel.endSegment();
+            if (!startSegment)
+                  return;
+            Pedal* lastPedal = nullptr;
+            for (int staffIdx = sel.staffStart(); staffIdx < sel.staffEnd(); ++staffIdx) {
+                  Pedal* pedal = createPedal(this, type);
+                  cmdAddSpanner(pedal, staffIdx, startSegment, endSegment);
+                  lastPedal = pedal;
+                  }
+            if (!noteEntryMode() && sel.staffStart() == sel.staffEnd() - 1 && lastPedal)
+                  select(lastPedal, SelectType::SINGLE, 0);
+            }
+      else {
+            ChordRest* cr1 = nullptr;
+            ChordRest* cr2 = nullptr;
+            getSelectedChordRest2(&cr1, &cr2);
+            if (!cr1 && noteEntryMode())
+                  cr1 = inputState().cr();
+            if (!cr1)
+                  return;
+
+            Segment* startSegment = cr1->segment();
+            Segment* endSegment = startSegment;
+            if (cr2 && cr2 != cr1)
+                  endSegment = cr2->segment()->nextCR(cr2->track());
+
+            Pedal* pedal = createPedal(this, type);
+            cmdAddSpanner(pedal, cr1->staffIdx(), startSegment, endSegment);
+            if (!noteEntryMode())
+                  select(pedal, SelectType::SINGLE, 0);
+            }
+      }
+
+//---------------------------------------------------------
+//   cmdAddSpacer
+//---------------------------------------------------------
+
+void Score::cmdAddSpacer(SpacerType type)
+      {
+      auto addSpacerToMeasure = [this, type](Measure* measure, int staffIdx) -> Spacer* {
+            if (!measure || staffIdx < 0 || staffIdx >= nstaves())
+                  return nullptr;
+            if (measure->isMMRest())
+                  measure = measure->mmRestFirst();
+
+            Spacer* existing = (type == SpacerType::UP) ? measure->vspacerUp(staffIdx) : measure->vspacerDown(staffIdx);
+            if (existing)
+                  undoRemoveElement(existing);
+
+            Spacer* spacer = new Spacer(this);
+            spacer->setSpacerType(type);
+            spacer->setTrack(staffIdx * VOICES);
+            spacer->setParent(measure);
+            if (type == SpacerType::FIXED) {
+                  qreal gap = spatium() * 10;
+                  System* s = measure->system();
+                  if (s) {
+                        const int nextVisStaffIdx = s->nextVisibleStaff(staffIdx);
+                        const bool systemEnd = (nextVisStaffIdx == nstaves());
+                        if (systemEnd) {
+                              System* ns = nullptr;
+                              for (System* ts : systems()) {
+                                    if (ns) {
+                                          ns = ts;
+                                          break;
+                                          }
+                                    if (ts == s)
+                                          ns = ts;
+                                    }
+                              if (ns == s) {
+                                    qreal y1 = s->staffYpage(staffIdx);
+                                    qreal y2 = s->page()->height() - s->page()->bm();
+                                    gap = y2 - y1 - staff(staffIdx)->height();
+                                    }
+                              else if (ns && ns->page() == s->page()) {
+                                    qreal y1 = s->staffYpage(staffIdx);
+                                    qreal y2 = ns->staffYpage(0);
+                                    gap = y2 - y1 - staff(staffIdx)->height();
+                                    }
+                              }
+                        else {
+                              qreal y1 = s->staffYpage(staffIdx);
+                              qreal y2 = s->staffYpage(nextVisStaffIdx);
+                              gap = y2 - y1 - staff(staffIdx)->height();
+                              }
+                        }
+                  spacer->setGap(gap);
+                  }
+            else {
+                  spacer->setGap(3 * spatium());
+                  }
+            undoAddElement(spacer);
+            measure->triggerLayout();
+            return spacer;
+            };
+
+      const Selection sel = selection();
+      if (sel.isRange()) {
+            Measure* startMeasure = nullptr;
+            Measure* endMeasure = nullptr;
+            if (!sel.measureRange(&startMeasure, &endMeasure) || !startMeasure)
+                  return;
+            Spacer* lastSpacer = nullptr;
+            int addedCount = 0;
+            QSet<System*> visitedSystems;
+            for (Measure* m = startMeasure; m; m = m->nextMeasure()) {
+                  System* sys = m->system();
+                  if (!sys || !visitedSystems.contains(sys)) {
+                        if (sys)
+                              visitedSystems.insert(sys);
+                        for (int staffIdx = sel.staffStart(); staffIdx < sel.staffEnd(); ++staffIdx) {
+                              if (Spacer* sp = addSpacerToMeasure(m, staffIdx)) {
+                                    lastSpacer = sp;
+                                    ++addedCount;
+                                    }
+                              }
+                        }
+                  if (m == endMeasure)
+                        break;
+                  }
+            if (!noteEntryMode() && addedCount == 1 && lastSpacer)
+                  select(lastSpacer, SelectType::SINGLE, 0);
+            }
+      else {
+            Measure* measure = nullptr;
+            int staffIdx = -1;
+            for (Element* el : sel.elements()) {
+                  if (el->staffIdx() >= 0) {
+                        Measure* m = toMeasure(el->findMeasure());
+                        if (m) {
+                              measure = m;
+                              staffIdx = el->staffIdx();
+                              break;
+                              }
+                        }
+                  }
+            if (!measure && noteEntryMode()) {
+                  if (ChordRest* cr = inputState().cr()) {
+                        measure = cr->measure();
+                        staffIdx = cr->staffIdx();
+                        }
+                  }
+            if (!measure || staffIdx < 0)
+                  return;
+            if (Spacer* sp = addSpacerToMeasure(measure, staffIdx)) {
+                  if (!noteEntryMode())
+                        select(sp, SelectType::SINGLE, 0);
+                  }
             }
       }
 

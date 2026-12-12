@@ -41,6 +41,7 @@
 #include "ottava.h"
 #include "trill.h"
 #include "pedal.h"
+#include "spacer.h"
 #include "hairpin.h"
 #include "textline.h"
 #include "keysig.h"
@@ -4203,6 +4204,12 @@ void Score::cmd(const QAction* a, EditData& ed)
             { "add-down-bow",               [](Score* cs, EditData&){ cs->addArticulation(SymId::stringsDownBow);                     }},
             { "add-8va",                    [](Score* cs, EditData&){ cs->cmdAddOttava(OttavaType::OTTAVA_8VA);                       }},
             { "add-8vb",                    [](Score* cs, EditData&){ cs->cmdAddOttava(OttavaType::OTTAVA_8VB);                       }},
+            { "add-pedal",                  [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_LINE);                         }},
+            { "add-pedal-asterisk",         [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_ASTERISK);                     }},
+            { "add-pedal-straight",         [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_STRAIGHT);                     }},
+            { "add-pedal-angled-end",       [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_ANGLED_END);                   }},
+            { "add-pedal-angled-both",      [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_ANGLED_BOTH);                  }},
+            { "add-pedal-angled-start",     [](Score* cs, EditData&){ cs->cmdAddPedal(PedalType::PEDAL_ANGLED_START);                 }},
             { "note-longa",                 [](Score* cs, EditData& ed){ cs->padToggle(Pad::NOTE00, ed);                              }},
             { "note-longa-TAB",             [](Score* cs, EditData& ed){ cs->padToggle(Pad::NOTE00, ed);                              }},
             { "note-breve",                 [](Score* cs, EditData& ed){ cs->padToggle(Pad::NOTE0, ed);                               }},
@@ -4310,6 +4317,9 @@ void Score::cmd(const QAction* a, EditData& ed)
             { "system-break",               [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::LINE);              }},
             { "page-break",                 [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::PAGE);              }},
             { "section-break",              [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::SECTION);           }},
+            { "add-spacer-fixed",           [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::FIXED);                            }},
+            { "add-spacer-down",            [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::DOWN);                             }},
+            { "add-spacer-up",              [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::UP);                               }},
             { "relayout",                   [](Score* cs, EditData&){ cs->cmdRelayout();                                              }},
             { "toggle-autoplace",           [](Score* cs, EditData&){ cs->cmdToggleAutoplace(false);                                  }},
             { "autoplace-enabled",          [](Score* cs, EditData&){ cs->cmdToggleAutoplace(true);                                   }},

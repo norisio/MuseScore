@@ -101,6 +101,8 @@ enum class Key;
 enum class HairpinType : signed char;
 enum class SegmentType;
 enum class OttavaType : char;
+enum class PedalType : char;
+enum class SpacerType : char;
 enum class Voicing : signed char;
 enum class HDuration : signed char;
 
@@ -626,6 +628,8 @@ class Score : public QObject, public ScoreElement {
       void cmdToggleTie();
       static std::vector<Note*> cmdTieNoteList(const Selection& selection, bool noteEntryMode);
       void cmdAddOttava(OttavaType);
+      void cmdAddPedal(PedalType);
+      void cmdAddSpacer(SpacerType);
       void cmdAddStretch(qreal);
       void cmdResetNoteAndRestGroupings();
       void cmdResetAllPositions(bool undoable = true);
