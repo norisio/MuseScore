@@ -49,6 +49,7 @@
 #include "textframe.h"
 #include "accidental.h"
 #include "ottava.h"
+#include "pedal.h"
 #include "instrchange.h"
 #include "bracket.h"
 #include "excerpt.h"
@@ -1461,6 +1462,88 @@ void Score::cmdAddOttava(OttavaType type)
             undoAddElement(ottava);
             if (!noteEntryMode())
                   select(ottava, SelectType::SINGLE, 0);
+            }
+      }
+
+//---------------------------------------------------------
+//   createPedal
+//---------------------------------------------------------
+
+static Pedal* createPedal(Score* score, PedalType type)
+      {
+      Pedal* pedal = new Pedal(score);
+      switch (type) {
+            case PedalType::PEDAL_LINE:
+                  pedal->setBeginText("<sym>keyboardPedalPed</sym>");
+                  pedal->setContinueText("(<sym>keyboardPedalPed</sym>)");
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            case PedalType::PEDAL_ASTERISK:
+                  pedal->setBeginText("<sym>keyboardPedalPed</sym>");
+                  pedal->setContinueText("(<sym>keyboardPedalPed</sym>)");
+                  pedal->setEndText("<sym>keyboardPedalUp</sym>");
+                  pedal->setLineVisible(false);
+                  break;
+            case PedalType::PEDAL_STRAIGHT:
+                  pedal->setBeginHookType(HookType::HOOK_90);
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            case PedalType::PEDAL_ANGLED_END:
+                  pedal->setBeginHookType(HookType::HOOK_90);
+                  pedal->setEndHookType(HookType::HOOK_45);
+                  break;
+            case PedalType::PEDAL_ANGLED_BOTH:
+                  pedal->setBeginHookType(HookType::HOOK_45);
+                  pedal->setEndHookType(HookType::HOOK_45);
+                  break;
+            case PedalType::PEDAL_ANGLED_START:
+                  pedal->setBeginHookType(HookType::HOOK_45);
+                  pedal->setEndHookType(HookType::HOOK_90);
+                  break;
+            }
+      pedal->styleChanged();
+      return pedal;
+      }
+
+//---------------------------------------------------------
+//   cmdAddPedal
+//---------------------------------------------------------
+
+void Score::cmdAddPedal(PedalType type)
+      {
+      const Selection sel = selection(); // copy selection state before the operation.
+      if (sel.isRange()) {
+            Segment* startSegment = sel.startSegment();
+            Segment* endSegment = sel.endSegment();
+            if (!startSegment)
+                  return;
+            Pedal* lastPedal = nullptr;
+            for (int staffIdx = sel.staffStart(); staffIdx < sel.staffEnd(); ++staffIdx) {
+                  Pedal* pedal = createPedal(this, type);
+                  cmdAddSpanner(pedal, staffIdx, startSegment, endSegment);
+                  lastPedal = pedal;
+                  }
+            if (!noteEntryMode() && sel.staffStart() == sel.staffEnd() - 1 && lastPedal)
+                  select(lastPedal, SelectType::SINGLE, 0);
+            }
+      else {
+            ChordRest* cr1 = nullptr;
+            ChordRest* cr2 = nullptr;
+            getSelectedChordRest2(&cr1, &cr2);
+            if (!cr1 && noteEntryMode())
+                  cr1 = inputState().cr();
+            if (!cr1)
+                  return;
+
+            Segment* startSegment = cr1->segment();
+            Segment* endSegment = startSegment;
+            if (cr2 && cr2 != cr1)
+                  endSegment = cr2->segment()->nextCR(cr2->track());
+
+            Pedal* pedal = createPedal(this, type);
+            cmdAddSpanner(pedal, cr1->staffIdx(), startSegment, endSegment);
+            if (!noteEntryMode())
+                  select(pedal, SelectType::SINGLE, 0);
             }
       }
 

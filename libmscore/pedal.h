@@ -20,6 +20,19 @@ namespace Ms {
 class Pedal;
 
 //---------------------------------------------------------
+//   PedalType
+//---------------------------------------------------------
+
+enum class PedalType : char {
+      PEDAL_LINE,
+      PEDAL_ASTERISK,
+      PEDAL_STRAIGHT,
+      PEDAL_ANGLED_END,
+      PEDAL_ANGLED_BOTH,
+      PEDAL_ANGLED_START
+      };
+
+//---------------------------------------------------------
 //   @@ PedalSegment
 //---------------------------------------------------------
 

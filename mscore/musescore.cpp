@@ -1688,6 +1688,7 @@ MuseScore::MuseScore()
       menuAddLines->addAction(getAction("add-hairpin-reverse"));
       menuAddLines->addAction(getAction("add-8va"));
       menuAddLines->addAction(getAction("add-8vb"));
+      menuAddLines->addAction(getAction("add-pedal"));
       menuAddLines->addAction(getAction("add-noteline"));
       menuAdd->addMenu(menuAddLines);
 

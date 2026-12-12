@@ -1298,6 +1298,66 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal",
+         QT_TRANSLATE_NOOP("action","Pedal (with ped and line)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (with ped and line)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal-asterisk",
+         QT_TRANSLATE_NOOP("action","Pedal (with ped and asterisk)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (with ped and asterisk)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal-straight",
+         QT_TRANSLATE_NOOP("action","Pedal (straight hooks)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (straight hooks)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal-angled-end",
+         QT_TRANSLATE_NOOP("action","Pedal (angled end hook)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (angled end hook)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal-angled-both",
+         QT_TRANSLATE_NOOP("action","Pedal (both hooks angled)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (both hooks angled)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-pedal-angled-start",
+         QT_TRANSLATE_NOOP("action","Pedal (angled start hook)"),
+         QT_TRANSLATE_NOOP("action","Add pedal (angled start hook)"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
          STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_TEXT_EDIT | STATE_LYRICS_EDIT
             | STATE_HARMONY_FIGBASS_EDIT | STATE_PLAY | STATE_FOTO,
          "escape",
