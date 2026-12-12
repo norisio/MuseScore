@@ -41,6 +41,7 @@
 #include "ottava.h"
 #include "trill.h"
 #include "pedal.h"
+#include "spacer.h"
 #include "hairpin.h"
 #include "textline.h"
 #include "keysig.h"
@@ -4316,6 +4317,9 @@ void Score::cmd(const QAction* a, EditData& ed)
             { "system-break",               [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::LINE);              }},
             { "page-break",                 [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::PAGE);              }},
             { "section-break",              [](Score* cs, EditData&){ cs->cmdToggleLayoutBreak(LayoutBreak::Type::SECTION);           }},
+            { "add-spacer-fixed",           [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::FIXED);                            }},
+            { "add-spacer-down",            [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::DOWN);                             }},
+            { "add-spacer-up",              [](Score* cs, EditData&){ cs->cmdAddSpacer(SpacerType::UP);                               }},
             { "relayout",                   [](Score* cs, EditData&){ cs->cmdRelayout();                                              }},
             { "toggle-autoplace",           [](Score* cs, EditData&){ cs->cmdToggleAutoplace(false);                                  }},
             { "autoplace-enabled",          [](Score* cs, EditData&){ cs->cmdToggleAutoplace(true);                                   }},

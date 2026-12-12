@@ -50,6 +50,7 @@
 #include "accidental.h"
 #include "ottava.h"
 #include "pedal.h"
+#include "spacer.h"
 #include "instrchange.h"
 #include "bracket.h"
 #include "excerpt.h"
@@ -1544,6 +1545,124 @@ void Score::cmdAddPedal(PedalType type)
             cmdAddSpanner(pedal, cr1->staffIdx(), startSegment, endSegment);
             if (!noteEntryMode())
                   select(pedal, SelectType::SINGLE, 0);
+            }
+      }
+
+//---------------------------------------------------------
+//   cmdAddSpacer
+//---------------------------------------------------------
+
+void Score::cmdAddSpacer(SpacerType type)
+      {
+      auto addSpacerToMeasure = [this, type](Measure* measure, int staffIdx) -> Spacer* {
+            if (!measure || staffIdx < 0 || staffIdx >= nstaves())
+                  return nullptr;
+            if (measure->isMMRest())
+                  measure = measure->mmRestFirst();
+
+            Spacer* existing = (type == SpacerType::UP) ? measure->vspacerUp(staffIdx) : measure->vspacerDown(staffIdx);
+            if (existing)
+                  undoRemoveElement(existing);
+
+            Spacer* spacer = new Spacer(this);
+            spacer->setSpacerType(type);
+            spacer->setTrack(staffIdx * VOICES);
+            spacer->setParent(measure);
+            if (type == SpacerType::FIXED) {
+                  qreal gap = spatium() * 10;
+                  System* s = measure->system();
+                  if (s) {
+                        const int nextVisStaffIdx = s->nextVisibleStaff(staffIdx);
+                        const bool systemEnd = (nextVisStaffIdx == nstaves());
+                        if (systemEnd) {
+                              System* ns = nullptr;
+                              for (System* ts : systems()) {
+                                    if (ns) {
+                                          ns = ts;
+                                          break;
+                                          }
+                                    if (ts == s)
+                                          ns = ts;
+                                    }
+                              if (ns == s) {
+                                    qreal y1 = s->staffYpage(staffIdx);
+                                    qreal y2 = s->page()->height() - s->page()->bm();
+                                    gap = y2 - y1 - staff(staffIdx)->height();
+                                    }
+                              else if (ns && ns->page() == s->page()) {
+                                    qreal y1 = s->staffYpage(staffIdx);
+                                    qreal y2 = ns->staffYpage(0);
+                                    gap = y2 - y1 - staff(staffIdx)->height();
+                                    }
+                              }
+                        else {
+                              qreal y1 = s->staffYpage(staffIdx);
+                              qreal y2 = s->staffYpage(nextVisStaffIdx);
+                              gap = y2 - y1 - staff(staffIdx)->height();
+                              }
+                        }
+                  spacer->setGap(gap);
+                  }
+            else {
+                  spacer->setGap(3 * spatium());
+                  }
+            undoAddElement(spacer);
+            measure->triggerLayout();
+            return spacer;
+            };
+
+      const Selection sel = selection();
+      if (sel.isRange()) {
+            Measure* startMeasure = nullptr;
+            Measure* endMeasure = nullptr;
+            if (!sel.measureRange(&startMeasure, &endMeasure) || !startMeasure)
+                  return;
+            Spacer* lastSpacer = nullptr;
+            int addedCount = 0;
+            QSet<System*> visitedSystems;
+            for (Measure* m = startMeasure; m; m = m->nextMeasure()) {
+                  System* sys = m->system();
+                  if (!sys || !visitedSystems.contains(sys)) {
+                        if (sys)
+                              visitedSystems.insert(sys);
+                        for (int staffIdx = sel.staffStart(); staffIdx < sel.staffEnd(); ++staffIdx) {
+                              if (Spacer* sp = addSpacerToMeasure(m, staffIdx)) {
+                                    lastSpacer = sp;
+                                    ++addedCount;
+                                    }
+                              }
+                        }
+                  if (m == endMeasure)
+                        break;
+                  }
+            if (!noteEntryMode() && addedCount == 1 && lastSpacer)
+                  select(lastSpacer, SelectType::SINGLE, 0);
+            }
+      else {
+            Measure* measure = nullptr;
+            int staffIdx = -1;
+            for (Element* el : sel.elements()) {
+                  if (el->staffIdx() >= 0) {
+                        Measure* m = toMeasure(el->findMeasure());
+                        if (m) {
+                              measure = m;
+                              staffIdx = el->staffIdx();
+                              break;
+                              }
+                        }
+                  }
+            if (!measure && noteEntryMode()) {
+                  if (ChordRest* cr = inputState().cr()) {
+                        measure = cr->measure();
+                        staffIdx = cr->staffIdx();
+                        }
+                  }
+            if (!measure || staffIdx < 0)
+                  return;
+            if (Spacer* sp = addSpacerToMeasure(measure, staffIdx)) {
+                  if (!noteEntryMode())
+                        select(sp, SelectType::SINGLE, 0);
+                  }
             }
       }
 

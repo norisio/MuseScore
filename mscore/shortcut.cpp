@@ -2665,6 +2665,36 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-spacer-fixed",
+         QT_TRANSLATE_NOOP("action","Staff spacer fixed down"),
+         QT_TRANSLATE_NOOP("action","Add staff spacer fixed down"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-spacer-down",
+         QT_TRANSLATE_NOOP("action","Staff spacer down"),
+         QT_TRANSLATE_NOOP("action","Add staff spacer down"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
+         STATE_NORMAL | STATE_NOTE_ENTRY,
+         "add-spacer-up",
+         QT_TRANSLATE_NOOP("action","Staff spacer up"),
+         QT_TRANSLATE_NOOP("action","Add staff spacer up"),
+         0,
+         Icons::Invalid_ICON,
+         Qt::WindowShortcut
+         },
+      {
+         MsWidget::SCORE_TAB,
          STATE_NORMAL,
          "edit-element",
          QT_TRANSLATE_NOOP("action","Edit Element"),
